@@ -1,0 +1,37 @@
+.starter-library { overflow: hidden; }
+.starter-library-heading {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  padding: 12px 16px; border-bottom: 1px solid var(--border);
+}
+.starter-library-heading h2 { margin: 0; font-size: 16px; }
+.starter-library-layout { display: grid; grid-template-columns: minmax(170px, 240px) minmax(0, 1fr); }
+.starter-library-list {
+  margin: 0; padding: 6px; list-style: none; min-width: 0;
+  max-height: 420px; overflow: auto; border-inline-end: 1px solid var(--border);
+}
+.starter-library-list button {
+  display: grid; gap: 1px; width: 100%; text-align: start; color: var(--text);
+  padding: 7px 10px; border-radius: 5px; line-height: 1.35;
+}
+.starter-library-list button strong { font-size: 13px; font-weight: 620; }
+.starter-library-list button small, .starter-library-subject span { color: var(--muted); font-size: 12px; }
+.starter-library-list button:hover { background: var(--quiet); }
+.starter-library-list button[aria-pressed="true"] { background: var(--selected); color: var(--accent); }
+.starter-library-preview { padding: 14px 16px 16px; min-width: 0; }
+.starter-library-options { display: flex; align-items: end; flex-wrap: wrap; gap: 8px; }
+.starter-library-options label { min-width: min(180px, 100%); }
+.starter-library-message { margin-top: 13px; padding: 14px; border: 1px solid var(--border); border-radius: 6px; }
+.starter-library-message[data-style="branded"] { border-block-start: 3px solid var(--accent); }
+.starter-library-subject {
+  display: grid; gap: 4px; margin-bottom: 12px; padding-bottom: 9px; border-bottom: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+.starter-library-message h3 { margin: 0 0 9px; font-size: 16px; }
+.starter-library-message[data-style="branded"] h3 { color: var(--accent); }
+.starter-library-message p { margin: 0 0 9px; max-width: 66ch; white-space: pre-line; overflow-wrap: anywhere; }
+.starter-library-message p:last-child { margin-bottom: 0; }
+.starter-library-empty { padding: 16px; margin: 0; }
+@media (max-width: 670px) {
+  .starter-library-layout { grid-template-columns: minmax(0, 1fr); }
+  .starter-library-list { max-height: 150px; border-inline-end: 0; border-block-end: 1px solid var(--border); }
+}

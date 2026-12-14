@@ -1,0 +1,52 @@
+[package]
+name = "pigeon"
+version = "0.2.0-beta.1"
+edition = "2024"
+rust-version = "1.98"
+license = "MIT"
+description = "A local-first desktop workspace for email outreach"
+
+[lib]
+name = "pigeon_core"
+
+[features]
+custom-protocol = ["tauri/custom-protocol"]
+qa-fixtures = []
+
+[build-dependencies]
+tauri-build = { version = "=2.8.0", features = [] }
+
+[dependencies]
+base64 = "=0.23.1"
+calamine = "=0.40.0"
+csv = "=1.4.0"
+encoding_rs = "=0.8.44"
+idna = "=1.1.0"
+native-tls = "=0.2.18"
+quick-xml = "=0.42.0"
+rusqlite = { version = "=0.43.0", features = ["backup", "bundled"] }
+serde = { version = "=1.0.230", features = ["derive"] }
+serde_json = "=1.0.157"
+sha2 = "=0.11.3"
+tauri = { version = "=2.13.0", features = [] }
+tauri-plugin-window-state = "=2.5.1"
+tauri-plugin-dialog = "=2.9.0"
+tempfile = "=3.27.0"
+url = "=2.5.9"
+uuid = { version = "=1.29.3", features = ["v4"] }
+zip = { version = "=9.9.0", default-features = false, features = ["deflate"] }
+zeroize = { version = "=1.9.2", features = ["serde"] }
+jiff = { version = "=1.1.1", features = ["tzdb-bundle-always"] }
+lettre = { version = "=0.11.26", default-features = false, features = ["builder", "smtp-transport", "native-tls"] }
+imap-proto = "=0.17.0"
+mail-parser = { version = "=1.0.4", features = ["full_encoding"] }
+ammonia = "=4.2.6"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "=0.61.2", features = ["Win32_Foundation", "Win32_Security_Credentials"] }
+
+[dev-dependencies]
+tauri = { version = "=2.13.0", features = ["test"] }
+
+[target.'cfg(windows)'.dev-dependencies]
+windows-sys = { version = "=0.61.2", features = ["Win32_System_ProcessStatus", "Win32_System_Threading"] }

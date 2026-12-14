@@ -1,0 +1,15 @@
+# Windows installation
+
+Pigeon targets Windows x64 and requires Microsoft Edge WebView2. Obtain the unsigned installer and SHA-256 through a trusted channel. Public installers will appear in GitHub Releases after approval. [GitHub Releases](https://github.com/yuckyou1/pigeon/releases) · [Clean Windows acceptance](CLEAN_WINDOWS_ACCEPTANCE.md)
+
+1. Check the file digest against `SHA256SUMS.txt` before starting setup. For example, run `Get-FileHash -Algorithm SHA256 -LiteralPath .\Pigeon_0.2.0-beta.1_x64-setup.exe` in PowerShell. The checksum verifies the file against the published digest. An unsigned setup displays no verified Authenticode publisher identity.
+2. Run the approved candidate installer in your Windows account. Windows can warn about an unsigned or low-reputation publisher, and managed device policy can prevent installation. Keep Windows security protections enabled. If policy blocks installation, work with the device administrator on a signed build or a policy-approved test environment.
+3. Use the Pigeon Start Menu entry to launch. Confirm the workspace is ready and dispatch is suspended, then open the first campaign guide. [User guide](USER_GUIDE.md)
+
+NSIS is the primary Windows candidate because it supports per-user setup and simpler interactive distribution. Tauri's MSI option uses WiX and would be appropriate to evaluate separately for managed deployment. The candidate uses Tauri's Evergreen WebView2 bootstrapper behavior, which can require internet access when the runtime is absent. A configured and current runtime on the development host does not exercise this prerequisite path. Normal end users do not need Node, pnpm, Rust or Visual Studio Build Tools. [Tauri Windows installer formats](https://v2.tauri.app/distribute/windows-installer/) · [Microsoft SmartScreen and app reputation](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/smartscreen-reputation)
+
+## Upgrade and removal
+
+Suspend dispatch, close Pigeon and make a private backup before installing another build. Check view and schema compatibility and inspect pending and uncertain jobs before resuming. Pigeon uses the per-user `io.github.yuckyou1.pigeon` Windows application data directory. Treat program uninstallation and removal of workspace records, Windows credentials, sent provider mail, backups and exports as separate actions. Revoke credentials through Email Accounts and the provider before permanent decommissioning. Retain and remove application data in accordance with your organization’s retention policy. See the [release checklist](RELEASE_CHECKLIST.md) for verified installer and upgrade coverage.
+
+The `0.2.0-beta.1` candidate retains the application identifier. Workspace migrations are forward only. Keep a private backup from the previous version and its matching installer. Pigeon validates restore archives against the running app’s schema. To recover a pre-upgrade backup in its original format, restore it with the matching previous build in a separate workspace and then retry the upgrade. [Release notes](BETA_RELEASE_NOTES.md) · [Release checklist](PUBLIC_RELEASE_CHECKLIST.md)
