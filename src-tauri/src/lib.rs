@@ -1,0 +1,15 @@
+pub mod accounts;
+pub mod attachments;
+pub mod campaigns;
+pub mod contacts;
+pub mod delivery;
+pub mod imports;
+pub mod inbox;
+pub mod mail;
+pub mod operations;
+pub mod personalization;
+pub mod sequences;
+pub mod signature_studio;
+pub mod storage;
+pub mod suppression;
+pub mod templates;

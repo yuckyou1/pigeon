@@ -1,0 +1,72 @@
+name: Windows build
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dependency-review:
+    if: github.event_name == 'pull_request' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/dependency-review-action@a1d282b36b6f3519aa1f3fc636f609c47dddb294 # v5.0.0
+        with:
+          fail-on-severity: high
+  verify:
+    runs-on: windows-2025
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: '22.24.0'
+          package-manager-cache: false
+      - name: Pin project tools
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          npm install --global pnpm@10.5.0
+          rustup toolchain install 1.100.1 --profile minimal --component rustfmt --component clippy
+      - name: Restore locked frontend dependencies
+        run: pnpm install --frozen-lockfile --strict-peer-dependencies
+      - name: Frontend checks
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          pnpm typecheck
+          pnpm lint
+          pnpm test
+          node scripts/ipc-inventory.mjs
+          pnpm build
+      - name: Browser tests
+        env:
+          PIGEON_BROWSER_USE_DIST: '1'
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          pnpm exec playwright install chromium
+          pnpm test:browser
+      - name: Rust checks and SQLite tests
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $common = @('--manifest-path', 'src-tauri/Cargo.toml', '--workspace', '--release', '--locked')
+          $strict = @('--', '-D', 'warnings')
+          cargo fmt --manifest-path src-tauri/Cargo.toml --all --check
+          cargo clippy @common --all-targets --features custom-protocol @strict
+          cargo clippy @common --all-targets --all-features @strict
+          cargo test @common --features custom-protocol
+          cargo test @common --all-features
+      - name: Build unsigned Windows candidate
+        shell: pwsh
+        run: ./scripts/windows-release.ps1
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: pigeon-windows-x64-checksums
+          path: |
+            test-results/professional-beta/candidate/SHA256SUMS.txt
+            test-results/professional-beta/candidate/artifact-scan.jsonl
+          if-no-files-found: error
+          retention-days: 14

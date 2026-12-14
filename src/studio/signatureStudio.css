@@ -1,0 +1,39 @@
+.signature-studio-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, .87fr);
+  gap: 16px;
+  align-items: start;
+}
+.settings-sections { margin-bottom: 16px; }
+
+.signature-studio-layout > fieldset { min-width: 0; }
+.signature-studio-layout > fieldset > legend { padding: 0 6px; font-weight: 650; }
+.signature-studio-preview { position: sticky; top: 0; min-width: 0; }
+.signature-studio-preview h3 { margin-top: 0; }
+.signature-studio-preview .studio-envelope { display: none; }
+.signature-field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.signature-field, .signature-image-field, .signature-color { display: grid; gap: 6px; min-width: 0; }
+.signature-image-field { padding: 12px 0; border-top: 1px solid var(--border); }
+.signature-image-field img, .signature-brand-example img { max-width: 120px; max-height: 100px; object-fit: contain; }
+.signature-color > span { display: flex; align-items: center; gap: 8px; }
+.signature-color input[type='color'] { width: 44px; min-height: 30px; padding: 2px; }
+.signature-brand-example {
+  background: #fff;
+  border-top: 3px solid;
+  display: grid;
+  gap: 5px;
+  padding: 20px;
+  min-height: 84px;
+  font: 13px/1.45 Arial, sans-serif;
+  overflow-wrap: anywhere;
+}
+.signature-brand-example strong { font-size: 17px; }
+
+@media (max-width: 980px) {
+  .signature-studio-layout { grid-template-columns: minmax(0, 1fr); }
+  .signature-studio-preview { position: static; }
+}
+
+@media (max-width: 620px) {
+  .signature-field-grid { grid-template-columns: minmax(0, 1fr); }
+}

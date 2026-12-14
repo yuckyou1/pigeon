@@ -1,0 +1,13 @@
+# Known limitations
+
+- Pigeon must be running on an awake computer with a network connection for scheduled delivery and inbox refresh. After restart or restore, review the workspace before explicitly resuming dispatch.
+- SMTP acceptance confirms handoff to a server. Inbox placement, message recall and exactly-once delivery are outside SMTP guarantees. An uncertain job may already have been accepted and requires operator review.
+- Follow-ups depend on confirmed, current IMAP coverage. A reply after the last provider snapshot may arrive too late to stop an in-flight submission. Review ambiguous replies manually. Reply opt-outs depend on inbox access and operator handling of messages that cannot be resolved automatically.
+- Pigeon has no built-in RFC 8058 HTTPS one-click unsubscribe service. Provider policy and applicable law determine whether a reply-based workflow is eligible. Sender reputation, quotas and inbox placement remain provider-dependent.
+- Mail servers requiring OAuth are incompatible with this build. Verify app-password eligibility before using the Google presets. [Provider matrix](PROVIDER_COMPATIBILITY.md) · [Personal Gmail setup](GMAIL_SETUP.md)
+- Email previews show the resolved HTML and text at representative widths. Receiving clients can change layout, remove unsupported styles, or hide images. Composer image uploads use managed PNG or JPEG assets. [Compatibility](EMAIL_RENDERING_COMPATIBILITY.md)
+- The first campaign guide stores its visibility in local WebView settings. It reads progress from the actual workspace records each time it opens.
+- The workspace, SQLite/WAL, cached correspondence, managed attachments, reports, backup archives and internal recovery files may contain sensitive data. Storage is plaintext and relies on Windows profile permissions and protected media. Archives exclude credentials. Restored accounts require verification again. See the [security audit](SECURITY_AUDIT.md).
+- Restore preflights the V1 ZIP directory, then checks member paths and bytes, schema and content digests. Restore can still use significant disk, CPU and memory. Use Pigeon-generated V1 archives from a trusted source and the matching app schema. [Upgrade and recovery](INSTALLATION.md)
+- The candidate is an unsigned Windows x64 build. Windows reputation or organization policy can block it. Other platforms, clean-host WebView2 installation and Windows version coverage are tracked in the [release checklist](RELEASE_CHECKLIST.md).
+- Local campaign analytics reflect recorded app activity and linked business data. Provider delivery, conversions outside the CRM and inbox messages outside verified coverage can be missing. Currency totals remain currency-specific.
